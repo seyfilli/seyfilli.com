@@ -1,0 +1,49 @@
+/* Tokens: perde dükkânı paleti (füme fon, keten, pirinç halka). Değerler DESIGN.md ile eş. */
+@font-face { font-family: 'Display'; src: url('/fonts/display.woff2') format('woff2'); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Display'; src: url('/fonts/display-ext.woff2') format('woff2'); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Text'; src: url('/fonts/text.woff2') format('woff2'); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Text'; src: url('/fonts/text-ext.woff2') format('woff2'); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --c-bg: #0e0d0c;          /* oda: pencerenin arkasındaki karanlık */
+  --c-fg: #eee8df;          /* keten */
+  --c-muted: #a79f94;       /* ağartılmamış keten, AA */
+  --c-line: rgb(238 232 223 / 0.14);
+  --c-accent: #c9965a;      /* pirinç halka */
+  --c-curtain: #34302c;     /* füme fon */
+  --c-pleat-dark: #1d1a18;
+  --c-pleat-light: #4d4741;
+  --c-card: #161412;
+
+  --f-display: 'Display', 'Arial Narrow', sans-serif;
+  --f-body: 'Text', system-ui, sans-serif;
+
+  --t-mega: clamp(4.2rem, 1rem + 13.5vw, 15.5rem);
+  --t-xl: clamp(2.75rem, 1.2rem + 6vw, 7.5rem);
+  --t-l: clamp(1.6rem, 1.15rem + 1.9vw, 2.9rem);
+  --t-m: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+  --t-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --t-s: 0.875rem;
+  --t-xs: 0.78rem;
+
+  --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2.5rem);
+  --drape-hero: clamp(34px, 8.5vw, 150px);  /* perde, sayfa başında toplandığı genişlik */
+  --drape-rest: clamp(10px, 1.4vw, 26px);   /* perde, kaydırınca kenarda kalan genişlik */
+  --frame: calc(var(--drape-rest) + var(--gutter));
+  --radius: 0px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.215, 0.61, 0.355, 1);
+
+  --z-content: 1;
+  --z-header: 50;
+  --z-drape: 60;
+  --z-cursor: 80;
+  --z-curtain: 90;
+  --z-loader: 100;
+}

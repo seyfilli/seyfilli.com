@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer id="iletisim" class="footer" data-layer="content">
+  <p class="footer__kicker" data-split="lines">Perdeyi birlikte açalım.</p>
+  <a class="footer__mail" href={`mailto:${site.email}`} data-cursor="Yaz">
+    <span class="footer__mail-label">Mail at</span>
+    <span class="footer__mail-addr">{site.email}</span>
+  </a>
+  <div class="footer__row">
+    <ul class="footer__social">
+      {site.socials.map((s) => <li><a href={s.href} rel="me noopener" target="_blank">{s.label}</a></li>)}
+    </ul>
+    <p class="footer__small">{site.location}</p>
+    <p class="footer__small">© {year} {site.name}. Yazı tipleri: Big Shoulders Display, Host Grotesk.</p>
+  </div>
+</footer>

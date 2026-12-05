@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import MediaView from '../../components/MediaView.astro';
+import { projects, type Project } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
+}
+const { p, next } = Astro.props as { p: Project; next: Project };
+const ogImg = `/og/${p.slug}.jpg`;
+---
+<Base title={p.title} description={p.summary} image={ogImg}>
+  <article class="cs">
+    <header class="cs__head">
+      <p class="cs__no">{p.no} <span>/ {p.kind}</span></p>
+      <h1 class="cs__title" data-rise lang={p.titleLang}>{p.title}</h1>
+      <p class="cs__summary" data-rise>{p.summary}</p>
+      <dl class="meta meta--wide" data-rise>
+        <div><dt>Yıl</dt><dd>{p.year}</dd></div>
+        <div><dt>Rolüm</dt><dd>{p.role}</dd></div>
+        <div><dt>Ekip</dt><dd>{p.team}</dd></div>
+        <div><dt>Durum</dt><dd>{p.status}</dd></div>
+        {p.links?.map((l) => <div><dt>Bağlantı</dt><dd><a class="link" href={l.href} target="_blank" rel="noopener">{l.label}</a></dd></div>)}
+      </dl>
+    </header>
+
+    <figure class="cs__hero" data-rise>
+      <MediaView m={p.cover} sizes="(max-width: 768px) 100vw, 90vw" eager={p.cover.kind !== 'video'} />
+    </figure>
+
+    <section class="cs__story">
+      <div class="cs__block">
+        <h2>Bağlam</h2>
+        <p data-reveal="up">{p.context}</p>
+      </div>
+      <div class="cs__block cs__block--offset">
+        <h2>Fikir</h2>
+        <p data-reveal="up">{p.idea}</p>
+      </div>
+    </section>
+
+    <section class="cs__craft" aria-labelledby="craft-title">
+      <h2 id="craft-title" class="section-title" data-split="lines">Perde arkası</h2>
+      <div class="frames">
+        {p.craft.map((m, i) => m.kind === 'metric' ? (
+          <figure class="metric" data-reveal="up">
+            <p class="metric__big"><span>{m.big}</span> <span class="metric__unit">{m.unit}</span></p>
+            <figcaption>{m.caption}</figcaption>
+          </figure>
+        ) : (
+          <figure class={`frame-item frame-item--${(i % 3) + 1} ${(m.h ?? 0) > (m.w ?? 0) ? 'frame-item--tall' : ''} ${(m.w ?? 0) / (m.h ?? 1) > 2.4 ? 'frame-item--strip' : ''}`} data-reveal="part">
+            <MediaView m={m} sizes="(max-width: 768px) 100vw, 60vw" />
+            {m.caption && <figcaption>{m.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+      {p.notes && (
+        <ul class="notes">
+          {p.notes.map((n) => <li data-reveal="up">{n}</li>)}
+        </ul>
+      )}
+      <div class="stack">
+        <h3>Kullanılanlar</h3>
+        <ul>{p.stack.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="cs__outcome">
+      <h2>Sonuç</h2>
+      <p data-split="lines">{p.outcome}</p>
+      {p.cta && <a class="btn btn--big" href={p.cta.href} data-fill><span class="btn__fill" aria-hidden="true"></span><span class="btn__label">{p.cta.label}</span></a>}
+    </section>
+
+    <a class="next" href={`/isler/${next.slug}/`}>
+      <span class="next__label">Sıradaki iş</span>
+      <span class="next__title" lang={next.titleLang}>{next.title}</span>
+      <span class="next__media"><img src={`${next.thumb}-s.webp`} alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
+    </a>
+  </article>
+</Base>

@@ -1,0 +1,17 @@
+---
+// Sitenin çerçevesi: iki yan perde, her biri N pile. Görünüm CSS'te, hareket motion/drape.ts'de.
+const N = 11;
+const pleats = Array.from({ length: N }, (_, i) => i);
+---
+<div id="drape" transition:persist="drape" aria-hidden="true">
+  <div class="drape__side drape__side--l">
+    <div class="drape__panel drape__panel--l">
+      {pleats.map((i) => <span class="pleat" style={`--i:${i};--n:${N}`}></span>)}
+    </div>
+  </div>
+  <div class="drape__side drape__side--r">
+    <div class="drape__panel drape__panel--r">
+      {pleats.map((i) => <span class="pleat" style={`--i:${i};--n:${N}`}></span>)}
+    </div>
+  </div>
+</div>

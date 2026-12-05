@@ -1,0 +1,24 @@
+---
+import type { Media } from '../data/site';
+interface Props { m: Media; sizes?: string; eager?: boolean; cls?: string }
+const { m, sizes = '(max-width: 768px) 100vw, 66vw', eager = false, cls = '' } = Astro.props;
+const base = m.kind === 'image' ? m.src.replace(/\.webp$/, '') : '';
+---
+{m.kind === 'image' && (
+  <img class={`media ${cls}`} src={`${base}.webp`} srcset={`${base}-s.webp 800w, ${base}.webp ${m.w}w`} sizes={sizes}
+    width={m.w} height={m.h} alt={m.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'} />
+)}
+{m.kind === 'video' && (
+  <div class={`media media--video ${cls}`} style={`aspect-ratio:${m.w}/${m.h}`}>
+    <video src={m.src} poster={m.poster} width={m.w} height={m.h} muted loop playsinline preload="none" data-autoplay aria-label={m.alt}></video>
+    <button class="media__toggle" type="button" data-video-toggle aria-pressed="false"><span>Durdur</span><span class="sr-only">: {m.alt}</span></button>
+  </div>
+)}
+{m.kind === 'youtube' && (
+  <div class={`media media--yt ${cls}`} style="aspect-ratio:16/9">
+    <button class="yt" type="button" data-yt={m.id} aria-label={`Videoyu oynat: ${m.alt}`}>
+      <img src="/media/live-corp/kapak.webp" srcset="/media/live-corp/kapak-s.webp 800w, /media/live-corp/kapak.webp 1280w" sizes={sizes} width="1280" height="720" alt="" loading={eager ? 'eager' : 'lazy'} />
+      <span class="yt__play">Videoyu oynat</span>
+    </button>
+  </div>
+)}

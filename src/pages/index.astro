@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import MediaView from '../components/MediaView.astro';
+import { site, about, projects, archive, journey } from '../data/site';
+const featured = projects.filter((p) => p.featured);
+const services = [
+  { t: 'Perdeciler için yazılım', d: 'Ölçü, sipariş, stok ve tahsilatı tek panelde toplayan Perde ERP.' },
+  { t: 'Web siteleri', d: 'Randevu, yönetim paneli ve yapay zekâ özellikleriyle işletme siteleri.' },
+  { t: 'Unity oyunları', d: 'Çok oyunculu, co-op oyunlar; tasarımdan teste.' },
+  { t: 'Otomasyon', d: 'n8n akışları ve yerelde çalışan yapay zekâ servisleri.' },
+];
+---
+<Base>
+  <section class="hero" data-drape="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="hero__name">
+      <span class="hero__line" data-rise>Seyfullah</span>
+      <span class="hero__line hero__line--in" data-rise>Niyazi</span>
+      <span class="hero__line" data-rise>Tokmak <small class="hero__nick">({site.nick})</small></span>
+    </h1>
+    <div class="hero__copy">
+      <p class="hero__role" data-rise>{site.role}.</p>
+      <p class="hero__sub" data-rise>{site.subrole}. Babamın perde dükkânının yazılımını, arkadaşlarımla bir oyunu ve kendi yapay zekâ araçlarımı geliştiriyorum.</p>
+    </div>
+    <p class="hero__corner hero__corner--bl">{site.location}</p>
+    <a class="hero__corner hero__corner--br rod" href="#isler">İşlere in <span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section id="isler" class="featured" aria-labelledby="featured-title">
+    <h2 id="featured-title" class="section-title" data-split="lines">Şu an sahnede</h2>
+    {featured.map((p, i) => (
+      <article class={`case ${i % 2 ? 'case--r' : ''}`}>
+        <a class="case__media" href={`/isler/${p.slug}/`} data-reveal="part">
+          <span class="sr-only">{p.title}: işi aç</span>
+          <MediaView m={p.cover} sizes="(max-width: 768px) 100vw, 62vw" />
+        </a>
+        <div class="case__text">
+          <p class="case__no">{p.no}</p>
+          <h3 class="case__title" lang={p.titleLang}><a href={`/isler/${p.slug}/`}>{p.title}</a></h3>
+          <p class="case__summary">{p.summary}</p>
+          <dl class="meta">
+            <div><dt>Yıl</dt><dd>{p.year}</dd></div>
+            <div><dt>Tür</dt><dd>{p.short}</dd></div>
+            <div><dt>Durum</dt><dd>{p.status}</dd></div>
+          </dl>
+          <a class="btn" href={`/isler/${p.slug}/`} data-fill><span class="btn__fill" aria-hidden="true"></span><span class="btn__label">Perde arkasını gör</span></a>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="index" aria-labelledby="index-title">
+    <div class="index__head">
+      <h2 id="index-title" class="section-title" data-split="lines">Bütün işler</h2>
+      <p class="index__hint">Ölçü listesi gibi: iş, tür, yıl.</p>
+    </div>
+    <ol class="index__list" data-index>
+      {projects.map((p) => (
+        <li class="row" data-slug={p.slug}>
+          <a class="row__link" href={`/isler/${p.slug}/`}>
+            <span class="row__no">{p.no}</span>
+            <span class="row__title" lang={p.titleLang}>{p.title}</span>
+            <span class="row__kind">{p.short}</span>
+            <span class="row__year">{p.year}</span>
+            <img class="row__thumb" src={`${p.thumb}-s.webp`} alt="" width="160" height="100" loading="lazy" decoding="async" />
+          </a>
+        </li>
+      ))}
+    </ol>
+    <div class="preview" data-preview aria-hidden="true">
+      {projects.map((p) => <img data-slug={p.slug} src={`${p.thumb}-s.webp`} alt="" width="800" height="500" loading="lazy" decoding="async" />)}
+    </div>
+    <div class="archive">
+      <h3 class="archive__title">Arşiv</h3>
+      <ul>
+        {archive.map((a) => (
+          <li><a href={a.href} target="_blank" rel="noopener"><span>{a.title}</span><span>{a.note}</span><span>{a.year}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title" class="sr-only">Hakkımda</h2>
+    <p class="about__statement" data-split="lines">{about.statement}</p>
+    <div class="about__grid">
+      <p class="about__honest" data-reveal="up">{about.honest}</p>
+      <ul class="services">
+        {services.map((s, i) => (
+          <li data-reveal="up" data-delay={String(i * 0.06)}><h3>{s.t}</h3><p>{s.d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="yolculuk" class="journey" aria-labelledby="journey-title">
+    <h2 id="journey-title" class="section-title" data-split="lines">Yolculuk</h2>
+    <ol class="journey__list">
+      {journey.map((s) => (
+        <li class={`step ${s.photo ? 'step--photo' : ''}`}>
+          <p class="step__year">{s.year}</p>
+          <div class="step__text">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+          {s.photo && <figure class="step__photo" data-reveal="part"><MediaView m={s.photo} sizes="(max-width: 768px) 80vw, 28vw" /></figure>}
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>

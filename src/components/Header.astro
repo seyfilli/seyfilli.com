@@ -1,0 +1,27 @@
+---
+import { site } from '../data/site';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/#isler', label: 'İşler' },
+  { href: '/#yolculuk', label: 'Yolculuk' },
+  { href: '/#iletisim', label: 'İletişim' },
+];
+---
+<header class="frame" data-layer="content">
+  <a class="frame__tl brand rod" href="/">
+    <span class="brand__nick">{site.nick}</span>
+    {path !== '/' ? <span class="brand__back">ana sayfa</span> : <span class="sr-only">, ana sayfa</span>}
+  </a>
+  <nav class="frame__tr nav" aria-label="Ana menü">
+    <ul class="nav__list">
+      {nav.map((n) => <li><a class="rod" href={n.href}>{n.label}</a></li>)}
+    </ul>
+    <button class="nav__btn" type="button" data-menu-btn aria-expanded="false" aria-controls="menu"><span>Menü</span></button>
+  </nav>
+  <div id="menu" class="menu" hidden>
+    <ul>
+      {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      <li><a href={`mailto:${site.email}`}>Mail at</a></li>
+    </ul>
+  </div>
+</header>
