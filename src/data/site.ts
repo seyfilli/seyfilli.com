@@ -248,7 +248,7 @@ export const projects: Project[] = [
     short: 'Bootcamp oyunu',
     kind: 'Oyun',
     year: '2023',
-    role: 'Proje yöneticisi, baş geliştirici',
+    role: 'Geliştirici, ekip üyesi',
     team: 'Beş kişilik ekip',
     status: '168 takım arasında ilk 7',
     stack: ['Unity', 'C#'],
@@ -259,7 +259,7 @@ export const projects: Project[] = [
     context:
       'Google Oyun ve Uygulama Akademisi’nin ikinci döneminde bootcamp sonunda bir oyun teslim etmemiz gerekiyordu. Beş kişiydik ve ilk kez gerçek bir ekip olarak oyun çıkarıyorduk.',
     idea:
-      'Ekibin hem proje yöneticisi hem baş geliştiricisiydim: işleri böldüm, takvimi tuttum, oyunun ana sistemlerini yazdım. Oyunun tanıtımını aşağıdaki videoda izleyebilirsiniz.',
+      'Geliştirdiğim ilk uzun soluklu oyundu. Ekibin yönlendirmeleriyle geliştirmeye yardım ettim; bir oyunun fikirden teslime nasıl ilerlediğini, ekip içinde nasıl iş bölüşüldüğünü burada öğrendim. Oyunun tanıtımını aşağıdaki videoda izleyebilirsiniz.',
     craft: [yt('sN1gRNlNFZ4', 'Live Corp: The Experiment oynanış videosu', 'Bootcamp teslim videosu.')],
     outcome:
       'Oyun 168 takım arasında ilk yediye girdi; akademiyi dereceyle bitirdim. Aynı yıl Teknofest İzmir’de Oyun Teknolojileri alanında sergiledik.',
