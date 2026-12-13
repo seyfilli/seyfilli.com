@@ -2,7 +2,6 @@
 // VARSAYIMLAR (sahibin onaylaması gerekenler, `placeholder: true` ile işaretli):
 //  - KAOPİT ekip bilgisi ("iki kişilik ekip") Pit Stop deposundaki notlardan çıkarıldı.
 //  - Live Corp'un oyun tanımı ve ekip isimleri henüz yok.
-//  - ATASOFT görevinin yılı bilinmiyor (2023 varsayıldı).
 import media from './media.json';
 
 type Dim = [number, number];
@@ -272,26 +271,20 @@ export const archive = [
   { title: 'Basketball on the Road', note: 'Bir eğitim kapsamında üç kişiyle', year: '2023', href: 'https://github.com/seyfilli/BasketballOnTheRoad' },
 ];
 
-export type Step = { year: string; title: string; text: string; photo?: Media; placeholder?: boolean };
+export type Step = { year: string; title: string; text: string; photo?: Media; href?: string; placeholder?: boolean };
 export const journey: Step[] = [
   { year: '2019', title: 'İlk HTML dersi', text: 'Korona döneminde evde aldığım ilk HTML eğitimi. Küçüklükten gelen merak burada yazılıma döndü.' },
   { year: '2022', title: 'Atatürk Üniversitesi', text: 'Yönetim Bilişim Sistemleri. 2026’da mezun oldum.' },
   { year: '2023', title: 'Google Oyun ve Uygulama Akademisi', text: 'İkinci dönem; dereceyle bitirdim. Live Corp 168 takım arasında ilk yediye girdi.' },
   { year: '2023', title: 'Teknofest İzmir', text: 'Live Corp’u Oyun Teknolojileri alanında sergiledik.' },
   { year: '2023', title: 'MBO Yazılım', text: 'Temmuz ile Eylül arası Unity Developer stajı, Erzurum.' },
-  { year: '2023', title: 'ATASOFT', text: 'Üniversitede kurduğumuz yazılım kulübünün kurucu başkan yardımcısı.', placeholder: true },
   { year: '2024', title: 'JoyGame', text: 'Yaz döneminde yapay zekâ biriminde staj, İstanbul.' },
   {
     year: '2024',
-    title: 'GDG on Campus Atatürk Üniversitesi',
-    text: 'Organizer Lead. DevFest Erzurum, Ata Game Ideathon, Kadına Şiddete Dur De ve dijital pazarlama eğitimleri. Google’dan Organizer Lead sertifikası.',
+    title: 'Öğrenci toplulukları',
+    text: 'GDG on Campus Atatürk Üniversitesi’nde Organizer Lead, kurucusu olduğumuz ATASOFT kulübünde kurucu başkan yardımcısı.',
     photo: img('/media/yolculuk/gdg-ekip', 'GDG on Campus çekirdek ekibi kahvaltıda'),
-  },
-  {
-    year: '2025',
-    title: 'Google Dev Cloud İstanbul',
-    text: 'İnternetten tanıdığım insanlarla ilk kez yüz yüze. En büyük ders: İngilizceyi ihmal etmişim.',
-    photo: img('/media/yolculuk/devcloud', 'Google Dev Cloud İstanbul etkinliğinde üç kişi'),
+    href: '/topluluklar/',
   },
   {
     year: '2025',
@@ -300,4 +293,28 @@ export const journey: Step[] = [
     photo: img('/media/pratik/gitex', 'GITEX Dubai’de Yıldız Teknopark standında dört kişi'),
   },
   { year: '2026', title: 'Kendi işlerim', text: 'Perde ERP, ikbalperde.com, Kick klip sistemi ve KAOPİT.' },
+];
+
+// Öğrenci toplulukları sayfası (/topluluklar/)
+export type Community = { name: string; role: string; years: string; text: string; items?: string[]; photos: Media[]; placeholder?: boolean };
+export const communities: Community[] = [
+  {
+    name: 'GDG on Campus Atatürk Üniversitesi',
+    role: 'Organizer Lead',
+    years: '2024-2025',
+    text: 'Google Developer Groups’un kampüs topluluğunu yönettim. Ekiple birlikte etkinlikler planladık, konuşmacılar bulduk, öğrencileri teknolojiyle buluşturduk.',
+    items: ['DevFest Erzurum', 'Ata Game Ideathon', 'Kadına Şiddete Dur De', 'Dijital pazarlama eğitimleri'],
+    photos: [
+      img('/media/yolculuk/gdg-ekip', 'GDG on Campus çekirdek ekibi kahvaltıda', 'Çekirdek ekip, bir dönem sonu kahvaltısında.'),
+      img('/media/yolculuk/gdg-sertifika', 'Google’dan GDG on Campus Organizer Lead katılım sertifikası', 'Google’dan 2024-2025 dönemi Organizer Lead sertifikası.'),
+    ],
+  },
+  {
+    name: 'ATASOFT',
+    role: 'Kurucu başkan yardımcısı',
+    years: 'Atatürk Üniversitesi',
+    text: 'Üniversitede arkadaşlarımla kurduğumuz yazılım kulübü. Kulübün kuruluşunda yer aldım ve başkan yardımcısı olarak görev yaptım.',
+    photos: [],
+    placeholder: true,
+  },
 ];

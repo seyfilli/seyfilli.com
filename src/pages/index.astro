@@ -99,10 +99,13 @@ const services = [
         <li class={`step ${s.photo ? 'step--photo' : ''}`}>
           <p class="step__year">{s.year}</p>
           <div class="step__text">
-            <h3>{s.title}</h3>
+            <h3>{s.href ? <a href={s.href}>{s.title}</a> : s.title}</h3>
             <p>{s.text}</p>
+            {s.href && <a class="link step__more" href={s.href}>Toplulukları gör →</a>}
           </div>
-          {s.photo && <figure class="step__photo" data-reveal="part"><MediaView m={s.photo} sizes="(max-width: 768px) 80vw, 28vw" /></figure>}
+          {s.photo && (s.href
+            ? <a class="step__photo" href={s.href} tabindex="-1" aria-hidden="true" data-reveal="part"><MediaView m={s.photo} sizes="(max-width: 768px) 80vw, 28vw" /></a>
+            : <figure class="step__photo" data-reveal="part"><MediaView m={s.photo} sizes="(max-width: 768px) 80vw, 28vw" /></figure>)}
         </li>
       ))}
     </ol>
